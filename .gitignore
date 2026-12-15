@@ -1,0 +1,10 @@
+.dev/
+.venv/
+node_modules/
+*.log
+*.tgz
+packages/
+dsh-*/client.js
+dsh-*/*.html
+.DS_Store
+Thumbs.db
