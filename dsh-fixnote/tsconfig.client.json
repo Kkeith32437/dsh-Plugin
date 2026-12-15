@@ -1,0 +1,12 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "rootDir": "client",
+    "module": "none",
+    "moduleDetection": "legacy",
+    "moduleResolution": "node",
+    "jsx": "react",
+    "types": ["react"]
+  },
+  "include": ["client/**/*.tsx"]
+}

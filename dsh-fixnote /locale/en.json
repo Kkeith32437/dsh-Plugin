@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Fixnote · Test reviews",
+    "description": "Use /fixnote in a live session to review npm test results, changed files and reruns. Add your rationale and copy a Markdown note. Only actions observed since activation are included."
+  }
+}

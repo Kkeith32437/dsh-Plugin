@@ -1,0 +1,10 @@
+{
+  "name": "fixnote-compiler",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "@types/node": "24.10.1",
+    "@types/react": "19.2.2",
+    "typescript": "5.9.3"
+  }
+}
