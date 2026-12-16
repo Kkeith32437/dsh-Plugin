@@ -1,11 +1,11 @@
 {
   "name": "dsh-fixnote",
-  "version": "1.1.2",
-  "description": "Fixnote · 当前会话测试修正记录和 Markdown 导出",
+  "version": "1.2.2",
+  "description": "Quality · 复测证据、修正记录和项目经验",
   "type": "module",
-  "main": "./dist/index.js",
+  "main": "./dist/desktop.js",
   "exports": {
-    ".": "./dist/index.js",
+    ".": "./dist/desktop.js",
     "./client": "./dist/client.js",
     "./locale/*.json": "./locale/*.json",
     "./icon": "./icon.svg",
@@ -26,7 +26,9 @@
       "inject": [
         "@deepseek-ai/dsh-api-remotes",
         "@deepseek-ai/dsh-client-ui-conversation",
-        "@deepseek-ai/dsh-client-ui-commands"
+        "@deepseek-ai/dsh-client-ui-commands",
+        "@deepseek-ai/dsh-client-ui-sidebar-right",
+        "@deepseek-ai/dsh-client-ui-session"
       ]
     }
   },

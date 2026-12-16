@@ -1,4 +1,9 @@
 function apply(ctx){
+  ctx.effect(()=>{
+    const identify=e=>e.detail?.add?.('radar')
+    window.addEventListener('dsh-quality:discover',identify)
+    return ()=>window.removeEventListener('dsh-quality:discover',identify)
+  },'radar: quality')
   const React=require('react'),h=React.createElement
   const id='dsh-radar',kind='radar'
   function Logo({size=24}){

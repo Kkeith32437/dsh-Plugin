@@ -1,28 +1,39 @@
-# DeepSeek Harness · Radar 与 Retro
+# DSH Quality · 用《极光冰原》演示插件协作
 
-两个独立的右侧栏插件。**Radar** 帮你看清当前任务的消耗，**Retro** 把对话中反复出现的纠正整理成下次可以引用的项目经验。
+[实践报告与截图](docs/README.md) · [修正记录](docs/fixnote.md) · [插件测试](docs/integration-tests.txt)
 
-| 插件 | 适合在什么时候打开 | 操作 |
-| --- | --- | --- |
-| [Radar · 运行监控](dsh-radar/) | 任务正在运行，想判断是否反复重试 | 看耗时、Token 趋势和失败调用，按需调整提醒阈值 |
-| [Retro · 经验复盘](dsh-retro/) | 刚刚纠正过智能体，想保留项目约定 | 审核候选、编辑触发词，在同一工作目录的输入框中引用 |
+让 dsh 从空目录写一个冰面解谜游戏。玩家能自由选关，直接完成第 4 关却会收到「全部通关」的祝贺。我们用这次错误检验三个插件能否协同工作。
+
+| 在 dsh 里打开 | 可以做什么 |
+| --- | --- |
+| [Radar](dsh-radar/) | 查看工具、耗时、Token 用量与复测次数 |
+| [Fixnote](dsh-fixnote/) 的 `/fixnote` 或 Quality 侧栏 | 对照失败、改动和复测，填写修正依据并保存到会话 |
+| [Retro](dsh-retro/) | 保存项目经验，匹配新草稿，按需插入 |
+
+Quality 是 Fixnote 1.2.2 提供的联动侧栏。三个插件可分别安装。
 
 ## 安装
 
-在 DeepSeek Harness 0.2.2-rc.5 和 Node.js 24 上验证。克隆后进入仓库根目录，使用 npm 和 Node.js 构建。
+下载 [安装目录](install/integrated/) 中的三个 tgz 文件。在 dsh 的「插件 → 添加插件 → 安装第三方插件」中逐个导入，保留安装源并按提示重启。已安装 Fixnote 独立版时，请将其更新为 1.2.2。
 
-~~~sh
+## 从源码构建
+
+在 DeepSeek Harness 0.2.2-rc.5 和 Node.js 24 上验证。仓库根目录依次执行以下命令。PowerShell 如有限制可将 npm 换成 npm.cmd。
+
+```sh
+cd dsh-fixnote
+npm run setup
+cd ..
 node build.mjs
 node test.mjs
 node pack.mjs
-~~~
+```
 
-从 dsh 的「插件 → 添加插件 → 安装第三方插件」导入 `packages/` 下所需的 tgz 文件。保留本地安装源，按提示重启。进入会话，在右侧栏「＋」选择 Radar 或 Retro。两个插件可单独使用。
+从 dsh 的「插件 → 添加插件 → 安装第三方插件」导入 `packages/` 下的三个 tgz，保留安装源并按提示重启。修改共享解析代码后请从根目录重新构建。
 
-## 试用
+## 在 dsh 复现
 
-1. 让智能体执行一个项目任务。在 Radar 中查看工具返回状态和已结算的用量。提醒只在面板展示，暂停显示不会停止任务。
-2. 在对话中明确项目约定，例如「以后安装依赖统一使用 pnpm」。打开 Retro 的「待审核」，核对文字和触发词后保存。
-3. 在同一工作目录输入「帮我安装依赖」，点 Retro 提醒并选择插入。确认草稿后再发送。经验保存在当前站点本地，不会自动发给模型。
-
-构建后还可以直接打开 `dsh-radar/Radar.html` 和 `dsh-retro/Retro.html` 体验模拟数据。
+1. 在仓库根目录运行 `node docs/reproduce.cjs`。它会新建 `frost-route-demo`，只在副本里恢复旧的结算条件。若目录已存在，请指定另一个新目录。
+2. 把副本作为 dsh 工作区。打开右栏的 Quality，让智能体前台执行 `npm.cmd test`，查看两项失败。
+3. 要求智能体修复跳关结算并保留测试，再跑同一条全量命令。全量通过应为 27/27。
+4. 在 Quality 填写说明，存为 Retro 经验。回到 Radar 查看复测次数。具体操作和历史回看见[报告](docs/README.md)。

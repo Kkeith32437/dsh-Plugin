@@ -1,5 +1,5 @@
 {
-  "name":"dsh-retro","version":"0.1.0","type":"module","private":true,
+  "name":"dsh-retro","version":"0.2.0","type":"module","private":true,
   "description":"从会话纠正和工具重试中提取候选经验，按项目保存并在输入时提醒。",
   "icon":"./icon.svg","main":"./index.js",
   "exports":{".":"./index.js","./client":"./client.js","./package.json":"./package.json","./cordis.patch.yml":"./cordis.patch.yml","./locale/*.json":"./locale/*.json"},

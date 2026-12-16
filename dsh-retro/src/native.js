@@ -1,5 +1,29 @@
 function apply(ctx){
+  ctx.effect(()=>{
+    const identify=e=>e.detail?.add?.('retro')
+    window.addEventListener('dsh-quality:discover',identify)
+    return ()=>window.removeEventListener('dsh-quality:discover',identify)
+  },'retro: quality')
   const R=require('react'),h=R.createElement,id='dsh-retro'
+  ctx.effect(()=>{
+    function save(e){
+      const {sessionId,text,id,done}=e.detail||{}
+      if(typeof done!=='function'||typeof text!=='string'||!Number.isSafeInteger(id))return
+      try{
+        const key=projectKey(ctx.sessions.list.getSnapshot().byId[sessionId]?.cwd)
+        if(!key||!ctx.sessions.binding(sessionId))return done('项目目录未就绪')
+        if(sensitive(text)||!text.trim()||text.length>360)return done('请先移除凭证，并将依据控制在 360 字内')
+        const book=readBook(key)
+        if(book.rules.some(r=>normalize(r.text)===normalize(text)))return done('这条经验已保存')
+        const rule={id:crypto.randomUUID(),origin:'Fixnote #'+id,text:text.trim(),kind:'测试验收',tags:['测试','复测','修复','test','pytest','vitest','junit'],enabled:true,used:0}
+        localStorage.setItem(key,JSON.stringify({...book,rules:[rule,...book.rules]}))
+        window.dispatchEvent(new Event('retro:changed'))
+        done('已保存到 Retro 项目经验')
+      }catch{done('经验库不可用，原内容已保留')}
+    }
+    window.addEventListener('dsh-quality:rule',save)
+    return ()=>window.removeEventListener('dsh-quality:rule',save)
+  },'retro: reviewed fixnote')
   function Logo({size=24}){
     return h('svg',{width:size,height:size,viewBox:'0 0 24 24',fill:'none',stroke:'#4168ed',strokeWidth:1.8,strokeLinejoin:'round',strokeLinecap:'round'},h('path',{d:paths.logo}))
   }

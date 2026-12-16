@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#05152b">
+  <meta name="description" content="极光冰原 Frost Route：扮演戴橙围巾的小企鹅，在极夜冰面上滑行，收齐琥珀星石，点亮灯塔。离线可玩的原创解谜小游戏。">
+  <title>极光冰原 · Frost Route</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="stylesheet" href="src/styles.css">
+</head>
+<body>
+  <div class="scenery" aria-hidden="true">
+    <div class="sky-glow"></div>
+    <div class="star-field" id="starField"></div>
+
+    <svg class="moon" viewBox="0 0 140 140" aria-hidden="true">
+      <defs>
+        <radialGradient id="moonGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#d8f6ff" stop-opacity=".28"/>
+          <stop offset="55%" stop-color="#9cdcff" stop-opacity=".08"/>
+          <stop offset="100%" stop-color="#9cdcff" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="moonFill" x1="20%" y1="0%" x2="80%" y2="100%">
+          <stop offset="0%" stop-color="#f4fcff"/>
+          <stop offset="100%" stop-color="#9fcde8"/>
+        </linearGradient>
+        <mask id="moonMask">
+          <rect width="140" height="140" fill="#fff"/>
+          <circle cx="79" cy="54" r="40" fill="#000"/>
+        </mask>
+      </defs>
+      <circle cx="68" cy="70" r="64" fill="url(#moonGlow)"/>
+      <circle cx="68" cy="70" r="36" fill="url(#moonFill)" mask="url(#moonMask)"/>
+    </svg>
+
+    <svg class="aurora" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <filter id="auroraBlurA" x="-20%" y="-70%" width="140%" height="240%">
+          <feGaussianBlur stdDeviation="27"/>
+        </filter>
+        <filter id="auroraBlurB" x="-20%" y="-80%" width="140%" height="260%">
+          <feGaussianBlur stdDeviation="10"/>
+        </filter>
+        <linearGradient id="auroraGradA" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#1ebfb9" stop-opacity="0"/>
+          <stop offset="16%" stop-color="#34dcc0" stop-opacity=".55"/>
+          <stop offset="40%" stop-color="#86f5b8" stop-opacity=".72"/>
+          <stop offset="62%" stop-color="#49e0d3" stop-opacity=".52"/>
+          <stop offset="82%" stop-color="#4b9cf2" stop-opacity=".44"/>
+          <stop offset="100%" stop-color="#7876ff" stop-opacity="0"/>
+        </linearGradient>
+        <linearGradient id="auroraGradB" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#3ab7ef" stop-opacity="0"/>
+          <stop offset="22%" stop-color="#41d9d1" stop-opacity=".4"/>
+          <stop offset="48%" stop-color="#8cf6c9" stop-opacity=".56"/>
+          <stop offset="74%" stop-color="#3bc6d9" stop-opacity=".4"/>
+          <stop offset="100%" stop-color="#6b7cff" stop-opacity="0"/>
+        </linearGradient>
+        <linearGradient id="auroraGradC" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#eaffd9" stop-opacity="0"/>
+          <stop offset="28%" stop-color="#c9ffd2" stop-opacity=".7"/>
+          <stop offset="55%" stop-color="#8ff6e0" stop-opacity=".55"/>
+          <stop offset="82%" stop-color="#a7d7ff" stop-opacity=".45"/>
+          <stop offset="100%" stop-color="#d8f4ff" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <g class="aurora-band aurora-band--a" filter="url(#auroraBlurA)">
+        <path d="M-160 256 C40 170 180 50 390 110 C560 160 620 270 790 224 C1010 164 1070 40 1270 74 C1450 104 1510 206 1760 128" fill="none" stroke="url(#auroraGradA)" stroke-width="128" stroke-linecap="round"/>
+      </g>
+      <g class="aurora-band aurora-band--b" filter="url(#auroraBlurA)" opacity=".8">
+        <path d="M-200 420 C50 320 240 380 420 300 C600 220 700 120 900 160 C1100 200 1200 300 1410 232 C1540 190 1650 170 1800 190" fill="none" stroke="url(#auroraGradB)" stroke-width="72" stroke-linecap="round"/>
+      </g>
+      <g class="aurora-band aurora-band--c" filter="url(#auroraBlurB)" opacity=".62">
+        <path d="M-80 250 C120 160 250 84 400 130 C560 180 630 260 780 222 C900 190 1000 118 1120 90" fill="none" stroke="url(#auroraGradC)" stroke-width="10" stroke-linecap="round"/>
+        <path d="M980 150 C1100 80 1250 58 1390 94 C1510 126 1600 162 1730 128" fill="none" stroke="url(#auroraGradC)" stroke-width="7" stroke-linecap="round" opacity=".7"/>
+      </g>
+      <g class="aurora-band aurora-band--d" filter="url(#auroraBlurB)" opacity=".42">
+        <path d="M220 360 C320 250 420 250 520 220 C640 190 720 160 840 150" fill="none" stroke="url(#auroraGradB)" stroke-width="32" stroke-linecap="round"/>
+      </g>
+    </svg>
+
+    <svg class="mountains" viewBox="0 0 1600 560" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="mtnFar" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#16486b"/>
+          <stop offset="55%" stop-color="#0a2a49"/>
+          <stop offset="100%" stop-color="#061a33"/>
+        </linearGradient>
+        <linearGradient id="mtnMid" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#0f3557"/>
+          <stop offset="100%" stop-color="#05162d"/>
+        </linearGradient>
+        <linearGradient id="mtnNear" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#0c2c4a"/>
+          <stop offset="100%" stop-color="#03101f"/>
+        </linearGradient>
+        <linearGradient id="mtnRim" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#58e8d4" stop-opacity="0"/>
+          <stop offset="45%" stop-color="#8bf6df" stop-opacity=".55"/>
+          <stop offset="100%" stop-color="#59b9ef" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <path fill="url(#mtnFar)" d="M0 392 L102 330 L183 355 L305 214 L398 282 L482 250 L596 342 L708 284 L820 332 L958 202 L1066 290 L1172 246 L1308 338 L1458 268 L1556 310 L1600 285 L1600 560 L0 560Z"/>
+      <g fill="#a8e8fc" opacity=".17">
+        <path d="M305 214 L270 256 L288 250 L304 266 L318 250 L334 260 Z"/>
+        <path d="M958 202 L924 246 L942 238 L957 252 L972 238 L990 246 Z"/>
+        <path d="M1458 268 L1432 300 L1448 294 L1460 306 L1473 292 L1488 300 Z"/>
+        <path d="M183 355 L163 377 L178 372 L189 382 L201 372 L211 379 Z" opacity=".8"/>
+      </g>
+      <path fill="none" stroke="url(#mtnRim)" stroke-width="2.4" stroke-linecap="round" d="M305 214 L398 282 L482 250 L596 342 M958 202 L1066 290 L1172 246 M1308 338 L1458 268"/>
+      <path fill="url(#mtnMid)" d="M0 452 L118 388 L228 430 L357 338 L472 412 L590 365 L718 442 L840 384 L982 448 L1118 360 L1245 437 L1382 368 L1508 438 L1600 405 L1600 560 L0 560Z"/>
+      <g fill="#b5e7ff" opacity=".13">
+        <path d="M357 338 L330 370 L346 364 L359 378 L373 364 L389 372 Z"/>
+        <path d="M1118 360 L1092 392 L1108 386 L1120 400 L1134 386 L1149 394 Z"/>
+        <path d="M590 365 L568 389 L584 384 L596 395 L609 384 L621 390 Z"/>
+        <path d="M1382 368 L1362 391 L1377 386 L1388 397 L1401 386 L1412 392 Z"/>
+      </g>
+      <path fill="none" stroke="url(#mtnRim)" stroke-width="1.7" stroke-linecap="round" opacity=".7" d="M357 338 L472 412 L590 365 L718 442 M1118 360 L1245 437 L1382 368"/>
+      <path fill="url(#mtnNear)" d="M0 512 Q130 458 264 502 T530 512 T792 495 T1050 515 T1320 492 T1600 512 L1600 560 L0 560Z"/>
+    </svg>
+
+    <div class="snowfall" id="snowfall"></div>
+  </div>
+
+  <div class="page">
+    <header class="masthead">
+      <div class="brand">
+        <svg class="brand-glyph" viewBox="0 0 64 64" aria-hidden="true">
+          <defs>
+            <linearGradient id="logoBg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#18466f"/>
+              <stop offset="100%" stop-color="#061b35"/>
+            </linearGradient>
+            <linearGradient id="logoAurora" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#62f5cb"/>
+              <stop offset="100%" stop-color="#4a8aff"/>
+            </linearGradient>
+            <linearGradient id="logoStar" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#fff2b0"/>
+              <stop offset="100%" stop-color="#ffa934"/>
+            </linearGradient>
+          </defs>
+          <circle cx="32" cy="32" r="30" fill="url(#logoBg)" stroke="rgba(157,231,255,.55)" stroke-width="1.5"/>
+          <path d="M8 31 C16 18 25 26 32 21 C39 16 48 19 56 30" fill="none" stroke="url(#logoAurora)" stroke-width="4.5" stroke-linecap="round" opacity=".85"/>
+          <path d="M12 39 C20 31 27 35 33 32 C40 29 46 31 52 37" fill="none" stroke="#4ce2d6" stroke-width="2" stroke-linecap="round" opacity=".45"/>
+          <path d="M32 13 L36.6 26.3 L50 28 L39.5 36.5 L43 50 L32 42 L21 50 L24.5 36.5 L14 28 L27.4 26.3 Z" fill="url(#logoStar)" stroke="#fff4c4" stroke-width="1.4" stroke-linejoin="round"/>
+          <circle cx="19" cy="17" r="1.2" fill="#dffbff"/>
+          <circle cx="47" cy="47" r="1" fill="#dffbff"/>
+        </svg>
+        <div class="brand-copy">
+          <span class="brand-title">极光冰原</span>
+          <span class="brand-sub">FROST ROUTE</span>
+        </div>
+      </div>
+      <p class="masthead-note"><span class="note-dot"></span>极夜航线 · 离线可玩</p>
+    </header>
+
+    <main class="game">
+      <aside class="briefing" aria-label="关卡信息与操作">
+        <div class="level-heading">
+          <span class="level-ghost" id="levelGhost" aria-hidden="true">01</span>
+          <p class="eyebrow">
+            <span class="eyebrow-line" aria-hidden="true"></span>
+            <span id="levelOrdinal">第 1 关</span>
+            <span class="eyebrow-total" id="levelTotal">/ 共 4 关</span>
+          </p>
+          <h1 id="levelName">初霜</h1>
+          <p class="level-hint" id="levelHint">滑到灯塔会靠岸。先收齐星石，再靠岸点亮它。</p>
+        </div>
+
+        <div class="hud" role="group" aria-label="本关进度">
+          <div class="hud-card hud-card--stars">
+            <span class="hud-label">琥珀星石</span>
+            <div class="hud-figure"><strong id="starCount">0</strong><span class="hud-total">/ <span id="starTotal">3</span></span></div>
+            <div class="star-track" id="starTrack" aria-hidden="true"></div>
+          </div>
+          <div class="hud-card hud-card--moves">
+            <span class="hud-label">步数</span>
+            <div class="hud-figure"><strong id="moveCount">0</strong></div>
+            <span class="hud-foot">撞墙不计</span>
+          </div>
+        </div>
+
+        <ul class="objectives" aria-label="过关条件">
+          <li class="objective" id="objectiveStars">
+            <span class="objective-mark"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#gem-star"></use></svg></span>
+            <span class="objective-text">收齐全部星石</span>
+            <span class="objective-check" aria-hidden="true"></span>
+          </li>
+          <li class="objective" id="objectiveGoal">
+            <span class="objective-mark objective-mark--goal"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#lighthouse"></use></svg></span>
+            <span class="objective-text">抵达灯塔靠岸</span>
+            <span class="objective-check" aria-hidden="true"></span>
+          </li>
+        </ul>
+
+        <nav class="level-nav" aria-label="选择关卡">
+          <div class="section-head">
+            <span class="section-label">关卡</span>
+            <span class="section-sub">全部可玩</span>
+          </div>
+          <div class="level-list" id="levelList"></div>
+        </nav>
+
+        <p class="keys-note">
+          <span><kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd> 或 <kbd>WASD</kbd> 滑行</span>
+          <span><kbd>Z</kbd> 撤销 <i>·</i> <kbd>R</kbd> 重开</span>
+        </p>
+      </aside>
+
+      <section class="playfield" aria-label="冰面棋盘与操作">
+        <div class="board-frame" id="boardFrame">
+          <div class="board" id="board" tabindex="0" role="application" aria-label="冰面棋盘">
+            <div class="tile-layer" id="tileLayer"></div>
+            <div class="board-sheen" aria-hidden="true"></div>
+            <div class="fx-layer" id="fxLayer" aria-hidden="true"></div>
+            <div class="penguin" id="penguin">
+              <span class="penguin-halo" aria-hidden="true"></span>
+              <div class="penguin-art">
+                <div class="penguin-bump" id="penguinBump">
+                  <svg class="penguin-svg" viewBox="0 0 120 120" aria-hidden="true">
+                    <defs>
+                      <radialGradient id="pgBody" cx="34%" cy="20%" r="88%">
+                        <stop offset="0%" stop-color="#3b719c"/>
+                        <stop offset="42%" stop-color="#163c60"/>
+                        <stop offset="100%" stop-color="#06162b"/>
+                      </radialGradient>
+                      <radialGradient id="pgHead" cx="35%" cy="18%" r="92%">
+                        <stop offset="0%" stop-color="#427ca7"/>
+                        <stop offset="46%" stop-color="#183f65"/>
+                        <stop offset="100%" stop-color="#071a31"/>
+                      </radialGradient>
+                      <linearGradient id="pgBelly" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#ffffff"/>
+                        <stop offset="62%" stop-color="#e3f6ff"/>
+                        <stop offset="100%" stop-color="#9ad4ed"/>
+                      </linearGradient>
+                      <linearGradient id="pgFace" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#ffffff"/>
+                        <stop offset="100%" stop-color="#c9ebf9"/>
+                      </linearGradient>
+                      <linearGradient id="pgFlipper" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#28567f"/>
+                        <stop offset="100%" stop-color="#07192f"/>
+                      </linearGradient>
+                      <linearGradient id="pgScarf" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#ffbf62"/>
+                        <stop offset="48%" stop-color="#ff8b2c"/>
+                        <stop offset="100%" stop-color="#e85a19"/>
+                      </linearGradient>
+                      <linearGradient id="pgBeak" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#ffe391"/>
+                        <stop offset="100%" stop-color="#ff992b"/>
+                      </linearGradient>
+                    </defs>
+
+                    <ellipse cx="60" cy="80" rx="39" ry="26" fill="#032139" opacity=".28"/>
+                    <path class="penguin-tail" d="M49 90 Q60 108 71 90 Q60 99 49 90 Z" fill="#0c2948" stroke="#3c6f96" stroke-width=".9"/>
+                    <ellipse cx="43" cy="101" rx="8.5" ry="4.6" fill="#ffa23a" stroke="#c76a1d" stroke-width=".9" transform="rotate(-14 43 101)"/>
+                    <ellipse cx="77" cy="101" rx="8.5" ry="4.6" fill="#ffa23a" stroke="#c76a1d" stroke-width=".9" transform="rotate(14 77 101)"/>
+                    <path d="M29 55 C14 60 7 77 12 92 C20 89 29 78 35 65 Z" fill="url(#pgFlipper)" stroke="#4f88b1" stroke-width="1.2"/>
+                    <path d="M91 55 C106 60 113 77 108 92 C100 89 91 78 85 65 Z" fill="url(#pgFlipper)" stroke="#4f88b1" stroke-width="1.2"/>
+                    <ellipse cx="60" cy="64" rx="33" ry="35" fill="url(#pgBody)" stroke="#4d86ad" stroke-width="1.2"/>
+                    <ellipse cx="60" cy="75" rx="20.5" ry="24" fill="url(#pgBelly)"/>
+                    <path d="M47 86 Q60 94 73 86" fill="none" stroke="#a9ddf1" stroke-width="1.2" opacity=".7" stroke-linecap="round"/>
+
+                    <path d="M35 53 C42 61 78 61 85 53 L88 62 C79 71 41 71 32 62 Z" fill="url(#pgScarf)" stroke="#b84213" stroke-width="1"/>
+                    <path d="M39 60 C49 65 71 65 81 60" fill="none" stroke="#ffe1a0" stroke-width="1.1" opacity=".55" stroke-linecap="round"/>
+                    <path d="M35 64 C47 69 73 69 85 64" fill="none" stroke="#b84213" stroke-width="1" opacity=".45" stroke-linecap="round"/>
+
+                    <ellipse cx="60" cy="37" rx="25" ry="24" fill="url(#pgHead)" stroke="#6ba3c5" stroke-width="1.2"/>
+                    <path d="M41 40 C41 29 51 25 56 33 C57 36 58 38 60 39 C62 38 63 36 64 33 C69 25 79 29 79 40 C80 50 72 57 60 58 C48 57 40 50 41 40 Z" fill="url(#pgFace)"/>
+                    <ellipse cx="51.5" cy="40.5" rx="3.3" ry="4.3" fill="#06182b"/>
+                    <circle cx="52.6" cy="39.1" r="1.15" fill="#ffffff"/>
+                    <ellipse cx="68.5" cy="40.5" rx="3.3" ry="4.3" fill="#06182b"/>
+                    <circle cx="69.6" cy="39.1" r="1.15" fill="#ffffff"/>
+                    <ellipse cx="46.5" cy="47" rx="2.8" ry="1.6" fill="#ffad8e" opacity=".55"/>
+                    <ellipse cx="73.5" cy="47" rx="2.8" ry="1.6" fill="#ffad8e" opacity=".55"/>
+                    <path d="M55 36 Q60 34 65 36 L60 20 Z" fill="url(#pgBeak)" stroke="#ffdc95" stroke-width=".7" stroke-linejoin="round"/>
+                    <path d="M60 35 L60 24" fill="none" stroke="#d9781c" stroke-width=".8" opacity=".5" stroke-linecap="round"/>
+                    <path d="M42 28 C46 18 56 14 65 16" fill="none" stroke="#9ad5ec" stroke-width="2" opacity=".42" stroke-linecap="round"/>
+                    <path d="M37 58 C34 68 36 80 42 88" fill="none" stroke="#7eb6d6" stroke-width="1.2" opacity=".3" stroke-linecap="round"/>
+
+                    <g class="scarf-tail">
+                      <path d="M84 63 C92 69 94 79 89 91 C86 85 82 81 77 77 C82 72 82 67 80 63 Z" fill="#ff8b2c" stroke="#b84213" stroke-width="1"/>
+                      <path d="M88 64 C99 69 102 80 99 92 C94 85 90 82 85 80 C89 75 89 69 85 66 Z" fill="#ffb24f" stroke="#b84213" stroke-width="1"/>
+                      <path d="M89 85 L91 93 M96 86 L97 93" fill="none" stroke="#f7d58b" stroke-width="1" stroke-linecap="round" opacity=".7"/>
+                    </g>
+                    <ellipse cx="84" cy="61" rx="6" ry="5" fill="url(#pgScarf)" stroke="#b84213" stroke-width="1"/>
+                    <path d="M81 59 Q84 57 87 59" fill="none" stroke="#ffe1a0" stroke-width="1" opacity=".65" stroke-linecap="round"/>
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+          <div class="win-layer" id="winLayer" hidden>
+            <section class="win-card" role="dialog" aria-modal="true" aria-labelledby="winTitle" aria-describedby="winDesc">
+              <span class="win-spark win-spark--one" aria-hidden="true"></span>
+              <span class="win-spark win-spark--two" aria-hidden="true"></span>
+              <div class="win-emblem" aria-hidden="true">
+                <svg viewBox="0 0 120 120"><use href="#lighthouse"></use></svg>
+              </div>
+              <p class="win-kicker" id="winKicker">第 1 关 · 已点亮</p>
+              <h2 id="winTitle">灯塔亮了！</h2>
+              <p class="win-desc" id="winDesc">星石已收齐，企鹅平安靠岸。</p>
+              <div class="win-stats">
+                <div class="win-stat"><span>本次步数</span><strong id="winMoves">0</strong></div>
+                <div class="win-stat"><span>最少步数</span><strong id="winPar">0</strong></div>
+              </div>
+              <div class="win-actions">
+                <button class="win-btn win-btn--ghost" id="winReplay" type="button">重玩本关</button>
+                <button class="win-btn win-btn--primary" id="winNext" type="button">下一关</button>
+              </div>
+            </section>
+          </div>
+        </div>
+
+        <div class="dock">
+          <div class="dpad" role="group" aria-label="方向操作">
+            <button type="button" class="dpad-btn dpad-btn--up" data-dir="up" aria-label="向上滑行">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 14.5 12 7l7 7.5"/></svg>
+            </button>
+            <button type="button" class="dpad-btn dpad-btn--left" data-dir="left" aria-label="向左滑行">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 14.5 12 7l7 7.5"/></svg>
+            </button>
+            <button type="button" class="dpad-btn dpad-btn--down" data-dir="down" aria-label="向下滑行">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 14.5 12 7l7 7.5"/></svg>
+            </button>
+            <button type="button" class="dpad-btn dpad-btn--right" data-dir="right" aria-label="向右滑行">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 14.5 12 7l7 7.5"/></svg>
+            </button>
+          </div>
+
+          <p class="dock-tip" id="dockTip">先收齐星石，再靠岸点灯。</p>
+
+          <div class="dock-actions">
+            <button type="button" class="action-btn" id="undoBtn" disabled>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7 4 12l5 5"/><path d="M4 12h10a6 6 0 0 1 6 6v1"/></svg>
+              <span>撤销</span>
+            </button>
+            <button type="button" class="action-btn" id="restartBtn">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9"/><path d="M4 4v4.5h4.5"/></svg>
+              <span>重开</span>
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- 原创美术符号库：星石、冰晶、雪岩与灯塔 -->
+  <svg class="svg-sprite" aria-hidden="true" focusable="false">
+    <defs>
+      <radialGradient id="starHalo" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#ffe28e" stop-opacity=".88"/>
+        <stop offset="44%" stop-color="#ffb43c" stop-opacity=".32"/>
+        <stop offset="100%" stop-color="#ffb43c" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="starFacetLight" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#fffbe9"/>
+        <stop offset="55%" stop-color="#ffd466"/>
+        <stop offset="100%" stop-color="#ffb53d"/>
+      </linearGradient>
+      <linearGradient id="starFacetMid" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#ffd25f"/>
+        <stop offset="100%" stop-color="#ffa02c"/>
+      </linearGradient>
+      <linearGradient id="starFacetDark" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#ffad38"/>
+        <stop offset="100%" stop-color="#e7771c"/>
+      </linearGradient>
+
+      <radialGradient id="cryGlow" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#b9fbff" stop-opacity=".5"/>
+        <stop offset="55%" stop-color="#66e1f3" stop-opacity=".16"/>
+        <stop offset="100%" stop-color="#66e1f3" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="cryLeft" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#e8feff"/>
+        <stop offset="42%" stop-color="#9ceef8"/>
+        <stop offset="100%" stop-color="#4ab9db"/>
+      </linearGradient>
+      <linearGradient id="cryRight" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#8ee8f4"/>
+        <stop offset="48%" stop-color="#39a6ce"/>
+        <stop offset="100%" stop-color="#136b98"/>
+      </linearGradient>
+
+      <radialGradient id="rockGlow" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#bfeaff" stop-opacity=".2"/>
+        <stop offset="100%" stop-color="#bfeaff" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="rockGrad" cx="36%" cy="26%" r="86%">
+        <stop offset="0%" stop-color="#557c9d"/>
+        <stop offset="48%" stop-color="#274a6c"/>
+        <stop offset="100%" stop-color="#0b223c"/>
+      </radialGradient>
+      <linearGradient id="snowCap" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#ffffff"/>
+        <stop offset="60%" stop-color="#dff4ff"/>
+        <stop offset="100%" stop-color="#9bcbe6"/>
+      </linearGradient>
+
+      <radialGradient id="lhHalo" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#ffd479" stop-opacity=".38"/>
+        <stop offset="52%" stop-color="#ffb44a" stop-opacity=".12"/>
+        <stop offset="100%" stop-color="#ffb44a" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="lhRock" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#305a7a"/>
+        <stop offset="100%" stop-color="#071d35"/>
+      </linearGradient>
+      <linearGradient id="lhGallery" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#ffffff"/>
+        <stop offset="55%" stop-color="#e2f5ff"/>
+        <stop offset="100%" stop-color="#a9d6e9"/>
+      </linearGradient>
+      <linearGradient id="lhRoofCream" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#fffaf0"/>
+        <stop offset="100%" stop-color="#efd8c6"/>
+      </linearGradient>
+      <linearGradient id="lhRed" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#ff8a70"/>
+        <stop offset="100%" stop-color="#e64d42"/>
+      </linearGradient>
+      <radialGradient id="lhDrum" cx="40%" cy="30%" r="80%">
+        <stop offset="0%" stop-color="#2d5878"/>
+        <stop offset="100%" stop-color="#0c273f"/>
+      </radialGradient>
+      <radialGradient id="lhGlass" cx="42%" cy="34%" r="72%">
+        <stop offset="0%" stop-color="#fffbe6"/>
+        <stop offset="50%" stop-color="#ffd66f"/>
+        <stop offset="100%" stop-color="#f29a36"/>
+      </radialGradient>
+      <radialGradient id="lhLamp" cx="45%" cy="40%" r="65%">
+        <stop offset="0%" stop-color="#ffffff"/>
+        <stop offset="55%" stop-color="#ffecad"/>
+        <stop offset="100%" stop-color="#ffc04a"/>
+      </radialGradient>
+    </defs>
+
+    <symbol id="gem-star" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="46" fill="url(#starHalo)"/>
+      <g stroke-linejoin="round">
+        <path d="M50 6 L60 37 L94 50 L60 63 L50 94 L40 63 L6 50 L40 37 Z" fill="#e98220" stroke="#ffe7a8" stroke-width="1.6"/>
+        <path d="M50 6 L60 37 L50 50 L40 37 Z" fill="url(#starFacetLight)"/>
+        <path d="M50 6 L60 37 L50 50 Z" fill="#fff6d9" opacity=".55"/>
+        <path d="M94 50 L60 63 L50 50 L60 37 Z" fill="url(#starFacetMid)"/>
+        <path d="M50 94 L60 63 L50 50 L40 63 Z" fill="url(#starFacetDark)"/>
+        <path d="M6 50 L40 63 L50 50 L40 37 Z" fill="url(#starFacetMid)"/>
+        <path d="M50 6 L60 37 L94 50 L60 63 L50 94 L40 63 L6 50 L40 37 Z" fill="none" stroke="#fff0bd" stroke-width="1.4" opacity=".95"/>
+        <path d="M50 28 L56 44 L50 60 L44 44 Z" fill="#fff7da" opacity=".95"/>
+        <path d="M50 6 L50 28 M60 37 L56 44 M94 50 L56 44 M60 63 L56 44" fill="none" stroke="#fff4cf" stroke-width=".9" opacity=".55"/>
+        <path d="M50 94 L50 60 M40 63 L44 44 M6 50 L44 44 M40 37 L44 44" fill="none" stroke="#b85b12" stroke-width=".9" opacity=".35"/>
+      </g>
+      <g fill="#fff8db">
+        <path d="M76 20 Q77 27 84 28 Q77 29 76 36 Q75 29 68 28 Q75 27 76 20 Z" opacity=".95"/>
+        <circle cx="24" cy="28" r="1.7" opacity=".8"/>
+        <circle cx="79" cy="71" r="1.4" opacity=".7"/>
+      </g>
+    </symbol>
+
+    <symbol id="crystal-cluster" viewBox="0 0 120 120">
+      <circle cx="60" cy="58" r="53" fill="url(#cryGlow)"/>
+      <ellipse cx="60" cy="99" rx="41" ry="13" fill="#03243c" opacity=".3"/>
+      <g stroke-linejoin="round">
+        <path d="M33 39 L21 53 L23 84 L33 99 L35 86 Z" fill="url(#cryLeft)" stroke="#bff6ff" stroke-width="1.2"/>
+        <path d="M33 39 L35 86 L33 99 L45 86 L44 52 Z" fill="url(#cryRight)" stroke="#9feaf8" stroke-width="1.2"/>
+        <path d="M33 39 L35 86 L33 99" fill="none" stroke="#f2feff" stroke-width="1.1" opacity=".8"/>
+        <path d="M27 58 L29 79" fill="none" stroke="#ffffff" stroke-width="1.1" opacity=".55" stroke-linecap="round"/>
+        <path d="M91 51 L81 63 L82 88 L91 101 L93 90 Z" fill="url(#cryLeft)" stroke="#a9effb" stroke-width="1.2"/>
+        <path d="M91 51 L93 90 L91 101 L103 88 L101 61 Z" fill="url(#cryRight)" stroke="#8bdff2" stroke-width="1.2"/>
+        <path d="M91 51 L93 90 L91 101" fill="none" stroke="#ecfeff" stroke-width="1" opacity=".75"/>
+        <path d="M62 8 L45 36 L44 82 L59 105 L64 86 Z" fill="url(#cryLeft)" stroke="#d6fbff" stroke-width="1.4"/>
+        <path d="M62 8 L64 86 L59 105 L79 86 L81 41 Z" fill="url(#cryRight)" stroke="#a9effb" stroke-width="1.4"/>
+        <path d="M62 8 L63 34 L57 54 L64 86 L59 105" fill="none" stroke="#effeff" stroke-width="1.4" opacity=".8"/>
+        <path d="M62 8 L81 41 L82 62 L64 44 Z" fill="#e8fdff" opacity=".22"/>
+        <path d="M49 44 L51 75" fill="none" stroke="#ffffff" stroke-width="1.6" opacity=".55" stroke-linecap="round"/>
+        <path d="M72 50 L74 72" fill="none" stroke="#c7f8ff" stroke-width="1.2" opacity=".5" stroke-linecap="round"/>
+      </g>
+      <path d="M16 92 Q33 101 50 99 Q63 107 78 99 Q91 103 105 91 Q97 111 72 112 Q48 117 26 108 Q19 102 16 92 Z" fill="#e7fcff" opacity=".34"/>
+      <g fill="#f2feff">
+        <path d="M34 25 Q35 31 41 32 Q35 33 34 39 Q33 33 27 32 Q33 31 34 25 Z" opacity=".85"/>
+        <circle cx="84" cy="30" r="1.6" opacity=".8"/>
+        <circle cx="90" cy="74" r="1.3" opacity=".7"/>
+      </g>
+    </symbol>
+
+    <symbol id="snow-boulder" viewBox="0 0 120 120">
+      <circle cx="60" cy="64" r="48" fill="url(#rockGlow)"/>
+      <ellipse cx="60" cy="103" rx="42" ry="12" fill="#031d34" opacity=".32"/>
+      <g stroke-linejoin="round">
+        <path d="M18 79 L24 55 L39 34 L62 27 L86 36 L102 57 L105 83 L92 101 L64 109 L39 103 L25 93 Z" fill="url(#rockGrad)" stroke="#96c7e2" stroke-width="1.4"/>
+        <path d="M39 34 L47 61 L25 93 L18 79 L24 55 Z" fill="#8bb5d1" opacity=".3"/>
+        <path d="M62 27 L75 64 L64 109 L39 103 L47 61 Z" fill="#041b33" opacity=".34"/>
+        <path d="M86 36 L81 68 L92 101 L105 83 L102 57 Z" fill="#80abc8" opacity=".26"/>
+        <path d="M39 34 L47 61 L62 27 Z" fill="#abcfe4" opacity=".2"/>
+        <path d="M62 27 L75 64 L81 68 L86 36 Z" fill="#abcfe4" opacity=".12"/>
+        <path d="M47 61 L43 87 L55 77" fill="none" stroke="#8fc1db" stroke-width="1.2" opacity=".55"/>
+        <path d="M75 64 L83 86 L89 76" fill="none" stroke="#8fc1db" stroke-width="1.2" opacity=".35"/>
+        <path d="M23 57 Q29 37 43 33 Q51 24 63 25 Q77 22 89 36 Q102 43 102 61 Q96 69 88 62 Q83 71 73 66 Q67 74 58 67 Q51 74 43 66 Q34 70 30 62 Q25 64 23 57 Z" fill="url(#snowCap)" stroke="#f6feff" stroke-width="1.4" stroke-opacity=".8"/>
+        <path d="M33 51 Q43 39 59 38 Q76 36 88 47" fill="none" stroke="#ffffff" stroke-width="2" opacity=".65" stroke-linecap="round"/>
+        <path d="M40 63 Q48 57 54 61 M68 61 Q77 56 86 59" fill="none" stroke="#bfeaff" stroke-width="1.6" opacity=".65" stroke-linecap="round"/>
+      </g>
+      <g fill="#effcff">
+        <circle cx="24" cy="99" r="2" opacity=".45"/>
+        <circle cx="99" cy="97" r="1.6" opacity=".4"/>
+        <path d="M94 23 Q95 28 100 29 Q95 30 94 35 Q93 30 88 29 Q93 28 94 23 Z" opacity=".7"/>
+      </g>
+    </symbol>
+
+    <symbol id="lighthouse" viewBox="0 0 120 120">
+      <circle cx="60" cy="63" r="58" fill="url(#lhHalo)"/>
+      <path d="M9 78 Q13 56 34 49 Q50 33 75 43 Q99 45 110 68 Q118 90 96 103 Q72 116 43 106 Q18 98 9 78 Z" fill="url(#lhRock)" stroke="#7fb1cc" stroke-width="1.5" stroke-linejoin="round"/>
+      <path d="M16 76 Q23 61 38 58 M83 50 Q98 56 103 70" fill="none" stroke="#dff7ff" stroke-width="2.2" opacity=".35" stroke-linecap="round"/>
+      <circle cx="60" cy="63" r="36" fill="url(#lhGallery)" stroke="#80b6d0" stroke-width="1.5"/>
+      <circle cx="60" cy="63" r="33.5" fill="none" stroke="#2f6b8c" stroke-width="1.2" stroke-dasharray="1.5 4" opacity=".5"/>
+      <circle cx="60" cy="63" r="30" fill="url(#lhRoofCream)" stroke="#d8edf7" stroke-width="1"/>
+      <path d="M60 63 L60 33 A30 30 0 0 1 81.21 41.79 Z" fill="url(#lhRed)"/>
+      <path d="M60 63 L90 63 A30 30 0 0 1 81.21 84.21 Z" fill="url(#lhRed)"/>
+      <path d="M60 63 L60 93 A30 30 0 0 1 38.79 84.21 Z" fill="url(#lhRed)"/>
+      <path d="M60 63 L30 63 A30 30 0 0 1 38.79 41.79 Z" fill="url(#lhRed)"/>
+      <path d="M60 63 L60 33 M60 63 L81.21 41.79 M60 63 L90 63 M60 63 L81.21 84.21 M60 63 L60 93 M60 63 L38.79 84.21 M60 63 L30 63 M60 63 L38.79 41.79" stroke="#fff6e8" stroke-width="1.1" opacity=".5"/>
+      <path d="M39 47 A30 30 0 0 1 57 33" fill="none" stroke="#ffffff" stroke-width="2" opacity=".42" stroke-linecap="round"/>
+      <circle cx="60" cy="63" r="19.5" fill="url(#lhGallery)" stroke="#7db2cc" stroke-width="1.4"/>
+      <circle cx="60" cy="63" r="17.2" fill="none" stroke="#ff9d7f" stroke-width="1.1" opacity=".55"/>
+      <circle cx="60" cy="63" r="15" fill="url(#lhDrum)" stroke="#ffd074" stroke-width="1.8"/>
+      <circle cx="60" cy="63" r="11" fill="url(#lhGlass)"/>
+      <path d="M51 63 H69 M60 54 V72" stroke="#7b4d16" stroke-width="1.1" opacity=".35"/>
+      <circle cx="60" cy="63" r="5.6" fill="url(#lhLamp)"/>
+      <circle cx="60" cy="63" r="2.3" fill="#fffef5"/>
+      <path d="M52 57 Q55 53 60 52" fill="none" stroke="#ffffff" stroke-width="1.5" opacity=".7" stroke-linecap="round"/>
+      <path d="M28 104 Q37 110 49 111" fill="none" stroke="#c8f0ff" stroke-width="1.8" opacity=".3" stroke-linecap="round"/>
+      <g fill="#f3fdff">
+        <circle cx="18" cy="61" r="1.5" opacity=".5"/>
+        <circle cx="102" cy="92" r="1.5" opacity=".4"/>
+        <circle cx="45" cy="19" r="1.3" opacity=".8"/>
+        <circle cx="86" cy="110" r="1.2" opacity=".5"/>
+      </g>
+    </symbol>
+  </svg>
+
+  <script src="src/frost-logic.js"></script>
+  <script src="src/app.js"></script>
+</body>
+</html>

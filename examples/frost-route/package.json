@@ -1,0 +1,12 @@
+{
+  "name": "frost-route",
+  "version": "1.0.0",
+  "private": true,
+  "description": "极光冰原 Frost Route：原创离线冰面滑行解谜游戏",
+  "scripts": {
+    "test": "node --test --test-isolation=none"
+  },
+  "engines": {
+    "node": ">=22.8.0"
+  }
+}

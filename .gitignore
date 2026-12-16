@@ -3,8 +3,11 @@
 node_modules/
 *.log
 *.tgz
+!install/integrated/*.tgz
 packages/
 dsh-*/client.js
 dsh-*/*.html
+dsh-*/src/quality.cjs
+dsh-fixnote/dist/
 .DS_Store
 Thumbs.db

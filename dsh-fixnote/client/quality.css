@@ -1,0 +1,30 @@
+:host{--blue:light-dark(#315bd5,#91adff);--edge:light-dark(#e1e6ef,#3a404d);--muted:light-dark(#637087,#acb6c8);--surface:light-dark(#fff,#242832);color-scheme:inherit}
+*{box-sizing:border-box}
+.desk{position:relative;height:100%;display:flex;flex-direction:column;background:light-dark(#f5f7fb,#191c23);color:light-dark(#1b263d,#e3e9f6);font:13px/1.55 system-ui,"Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+header,.line{display:flex;align-items:center;justify-content:space-between;gap:8px}
+header{padding:12px 16px;border-bottom:1px solid var(--edge);background:var(--surface);font-size:17px}
+main{flex:1;overflow:auto;padding:14px}
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+button,select,section{font:inherit;color:inherit;border:1px solid var(--edge);border-radius:10px;background:var(--surface);padding:10px 12px}
+button,select{cursor:pointer}
+button{padding:6px 10px;color:var(--blue);font-size:12px;font-weight:550}
+button:hover:enabled{border-color:var(--blue)}
+button:disabled{opacity:.55;cursor:default}
+.tools button{text-align:left;color:inherit;font-size:13px;padding:10px 12px}
+i{display:inline-block;background:#18a275;border-radius:50%;width:7px;height:7px;margin-right:7px}
+:disabled i{background:var(--muted)}
+small,footer,span{font-weight:400;color:var(--muted);font-size:12px}
+.tools small{display:block;margin-left:14px}
+select{width:100%;margin-bottom:8px}
+section{max-height:290px;overflow:auto}
+h2{font-size:14px;margin:19px 0 12px}
+.run{margin-top:8px;padding-top:8px;border-top:1px solid var(--edge)}
+code{font:12px/1.6 Consolas,monospace}
+p{margin:5px 0 8px}
+.pass{color:light-dark(#067455,#63d8af)}.review{color:light-dark(#a25904,#ffc162)}.fail{color:light-dark(#bb3344,#ff99ab)}
+.primary{background:#365be7;color:white}
+footer{margin:18px 0 6px}
+.receipt{max-height:none;margin-bottom:12px}
+.receipt h2{margin:6px 0 12px}
+.receipt .run{user-select:text}
+output:not(:empty){position:absolute;bottom:14px;left:14px;right:14px;background:#192642;color:white;padding:12px;border-radius:10px}

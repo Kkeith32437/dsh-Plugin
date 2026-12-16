@@ -87,6 +87,10 @@ function mount(host,source){
       <div class="flex legend"><span>输入 <b>${fmt(m.input)}</b></span><span>输出 <b>${fmt(m.output)}</b></span><small>分时用量</small></div>
       ${graph(m,range,body.clientWidth-80)}</section>
       ${alerts.map(a=>`<button class="alert" data-act="${a.id==='fail'?'inspect':'settings'}">${svg('warn',19)}<span><b>${a.label}</b>${a.note}</span>${svg('next')}</button>`).join('')}
+      <section class="tokens repair" title="从首次测试失败到同目录同组全量通过，未完成时计至最后事件。重叠时间只计一次，含等待时间和区间内其他任务。">
+        <div class="row"><h2>测试修复</h2><b>${m.repairs.closed} / ${m.repairs.total} 已修复</b></div>
+        <div class="row usage"><strong>${m.repairs.reruns} 次复测</strong><span>${elapsed(m.repairs.duration)} · ${m.repairs.tokens==null?'—':fmt(m.repairs.tokens)} Token</span></div>
+        <small>失败至全量通过，含等待和同期任务</small></section>
       <section class="events"><div class="row"><h2>工具记录 <small>${m.calls.length}</small></h2><div class="tabs">${tab('all','全部',filter==='all')}${tab('fail','失败 '+m.errors,filter==='fail')}</div></div>
       ${visible.slice(0,limit).map(c=>`<div class="event"><time>${stamp(c.t)}</time><div class="flex grow">${svg(c.name==='pwsh'||c.name==='bash'?'term':'tools',15)}<b>${esc(c.name)}</b><span title="${esc(c.paths[0])}">${esc(c.paths[0]?.split(/[\\/]/).pop())}</span></div><time>${c.end!=null?Math.max(0,(c.end-c.t)/1000).toFixed(1)+'s':'—'}</time><span class="result ${c.state}">${status[c.state]}</span></div>`).join('')||`<p class="empty">${filter==='fail'?'未发现失败记录':'暂无工具调用'}</p>`}
       ${visible.length>limit?'<button class="more" data-act="more">查看更多</button>':''}</section>`

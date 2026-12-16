@@ -1,3 +1,4 @@
+const quality=require('./quality.cjs')
 const count = value => Number.isFinite(value) && value>0 ? value : 0
 function targets(name, args) {
   let obj = args
@@ -41,7 +42,7 @@ function analyse(entries, running, now=Date.now()) {
     if(close) {
       if(inner) { c.name=d.name||c.name;c.paths=targets(c.name,d.arguments) }
       c.end=t
-      c.state=(inner?d.isError:d.message?.isError)||d.error!=null?'fail':'ok'
+      c.state=(inner?d.isError:d.message?.isError)||d.error!=null||(['bash','pwsh'].includes(c.name)&&quality.exit(d,inner)!==0)?'fail':'ok'
       pending.delete(id)
       if(c.state==='fail'){errors++;streak++;peak=Math.max(peak,streak)}
       else {
@@ -54,7 +55,7 @@ function analyse(entries, running, now=Date.now()) {
   const end=running?now:last??now
   if(start!==undefined) turns.push([start,end])
   const duration=turns.reduce((sum,[a,b])=>sum+Math.max(0,b-a),0)
-  return {first:first??end,end,duration,calls,input,output,reported,points,todos,model,files:modified.size,errors,streak,peak,running}
+  return {repairs:quality.replay(entries).stats,first:first??end,end,duration,calls,input,output,reported,points,todos,model,files:modified.size,errors,streak,peak,running}
 }
 function warnings(m,limits){
   const list=[]

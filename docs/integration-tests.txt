@@ -1,0 +1,116 @@
+== dsh-fixnote
+✔ isError=false cannot override exit 1 (8.4297ms)
+✔ accepts Node TAP, CRLF, prefixed npm output and terminal color (1.5937ms)
+✔ only the designated npm test command counts as full (14.5213ms)
+✔ missing exit code needs review (0.5443ms)
+✔ interrupted needs review (0.4785ms)
+✔ aborted needs review (0.3157ms)
+✔ timed out needs review (0.3338ms)
+✔ stopped needs review (0.3075ms)
+✔ blocked by sandbox needs review (0.6841ms)
+✔ runner failure needs review (0.6212ms)
+✔ still in background needs review (0.4093ms)
+✔ stdout truncated needs review (0.3351ms)
+✔ stderr truncated needs review (0.1947ms)
+✔ stderr omitted and no stdout needs review (0.2426ms)
+✔ inconsistent nonzero exit code needs review (0.2363ms)
+✔ failure counter but exit zero needs review (0.2352ms)
+✔ multiple test summaries needs review (0.3557ms)
+✔ unrecognized reporter needs review (0.3138ms)
+✔ no test cases needs review (0.3ms)
+✔ skipped tests needs review (0.1767ms)
+✔ inconsistent totals needs review (0.1801ms)
+✔ todo tests needs review (0.1687ms)
+✔ cancelled tests needs review (0.1552ms)
+✔ tool rejection cannot create a pass from stale output (0.2721ms)
+✔ complex shell commands cannot leak arguments or disguise a failure (1.1908ms)
+✔ paths and selectors are removed before a run enters the journal (4.5092ms)
+✔ JUnit hides the launcher path, class path and class selector, including on errors (1.5848ms)
+✔ private arguments and sensitive Node file names cannot be stored verbatim (1.0559ms)
+✔ host registers one human command with a live session (9.8235ms)
+✔ same record through a failed full run, changed expectations, partial pass and full pass (22.5537ms)
+✔ narrower test counts need review until the original total is met (1.8385ms)
+✔ a later edit cannot be covered by an earlier pass (4.4547ms)
+✔ no mixing across sessions, activations, or directories (1.9381ms)
+✔ out-of-project, secret, failed and non-mutating events leave no traces (2.4372ms)
+✔ successful write and str_replace_editor edits are project relative (1.2885ms)
+✔ an edit before the first test is retained as an observation (0.7344ms)
+✔ edits before initial runs attach only to matching directories (1.2847ms)
+✔ a test without its actual directory cannot close a record (0.8715ms)
+✔ suppressed arguments stay out of preview and export (0.8661ms)
+✔ bash and pwsh redact paths in previews and exports without losing the test result (3.4003ms)
+✔ sensitive working directories and files do not appear in the journal (1.2148ms)
+✔ reject private notes without echoing their contents or overwriting the previous note (1.7257ms)
+✔ truncation stays visible after a successful partial rerun (0.9494ms)
+✔ an export never invents a suggestion or includes the preview commands (0.576ms)
+✔ a user must supply both fields, invalid input leaves evidence unchanged (1.4541ms)
+✔ long sessions stay bounded, preserve first and last evidence, and never reuse ids (6.2088ms)
+✔ the real one-order test never supplies results for the other two orders (453.0372ms)
+✔ all three real orders are in the correct order after a complete run (443.0065ms)
+✔ the order parser tolerates a repeated test name but catches conflicting receipts (3.6705ms)
+ℹ tests 49
+ℹ suites 0
+ℹ pass 49
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1224.7443
+== dsh-radar
+✔ counts settled input, caches and output exactly once (6.2931ms)
+✔ only successful, distinct file writes count (1.1933ms)
+✔ tracks consecutive errors separately from historical peaks (0.928ms)
+✔ sums running turns without counting idle gaps, latest todo wins (0.6251ms)
+✔ matches nested dispatches, patch files and pending calls (1.2748ms)
+✔ budget and time alerts include exact threshold (43.3985ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 295.3029
+== dsh-retro
+✔ 工作区隔离，无法识别目录时不回退到公共空间 (3.4893ms)
+✔ 只考虑真实用户纠正 (5.1801ms)
+✔ 去重、忽略和保存后排除 (1.4163ms)
+✔ 跳过疑似密钥和代码块 (0.9255ms)
+✔ 重试成功必须来自相同命令且有结果 (2.7765ms)
+✔ 英文匹配有单词边界，中文按子串，已插入不重复推荐 (1.1129ms)
+✔ 重叠关键词提醒，编辑自身不报警 (2.4739ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 274.379
+== .
+✔ reopens the saved receipt without executing a command (3.2139ms)
+✔ ignores unrelated messages, foreign commands and missing pairs (0.5498ms)
+✔ python -m pytest -q accepts full evidence (8.7624ms)
+✔ pytest accepts full evidence (1.072ms)
+✔ py -m unittest discover accepts full evidence (0.9672ms)
+✔ mvn test accepts full evidence (1.496ms)
+✔ .\gradlew.bat test accepts full evidence (0.7426ms)
+✔ java -jar junit-platform-console-standalone-1.10.2.jar execute --scan-class-path accepts full evidence (0.8041ms)
+✔ pnpm test accepts full evidence (0.8859ms)
+✔ npm.cmd test accepts full evidence (0.4099ms)
+✔ pnpm exec vitest run accepts full evidence (0.8706ms)
+✔ npx vitest run accepts full evidence (0.8168ms)
+✔ no green for skipped, ambiguous or conflicting evidence (1.4807ms)
+✔ test selectors are partial (5.0694ms)
+✔ mixed projects and frameworks keep separate baselines including stderr-only unittest (6.4226ms)
+✔ Radar keeps a failed group open for partial, reduced, skipped and truncated reruns (8.3156ms)
+✔ A full passing run in another directory cannot close a repair (0.8021ms)
+✔ Radar merges overlapping intervals, counts exit failures, excludes outside usage (1.1873ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 417.1622

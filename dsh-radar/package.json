@@ -1,5 +1,5 @@
 {
-  "name":"dsh-radar","version":"0.1.1","type":"module","private":true,
+  "name":"dsh-radar","version":"0.2.0","type":"module","private":true,
   "icon":"./icon.svg",
   "description":"DeepSeek Harness 会话运行监控",
   "exports":{".":"./index.js","./client":"./client.js","./package.json":"./package.json","./cordis.patch.yml":"./cordis.patch.yml","./locale/*.json":"./locale/*.json"},
